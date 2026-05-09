@@ -1,0 +1,66 @@
+{% sw_extends '@Storefront/storefront/page/account/index.html.twig' %}
+
+{% block page_account_overview_profile_card %}
+    <div class="card">
+        <div class="card-body">
+            {% block page_account_overview_profile_title %}
+                <h2 class="card-title">
+                    {{ 'account.overviewProfileHeader'|trans|sw_sanitize }}
+                </h2>
+            {% endblock %}
+
+            {% set customer = context.customer %}
+            {% set address = customer.defaultBillingAddress %}
+
+            <table>
+                <tr>
+                    <td style="width: fit-content;">
+                        {{ 'account.personalFullNameLabel'|trans|sw_sanitize }}
+                    </td>
+                    <td>
+                        {% if customer.salutation and customer.salutation.salutationKey != 'not_specified' %}
+                            {{ customer.salutation.translated.displayName }}
+                        {% endif %}
+                        {% if customer.title %}
+                            {{ customer.title }}
+                        {% endif %}
+                        {{ customer.firstName }} {{ customer.lastName }}
+                    </td>
+                </tr>
+                {% if customer.accountType == "business" %}
+                    <tr>
+                        <td style="width: fit-content;">
+                            {{ 'address.companyNameLabel'|trans|sw_sanitize }}
+                        </td>
+                        <td>
+                            {{ customer.company }}{% if address.department %} - {{ address.department }}{% endif %}
+                        </td>
+                    </tr>
+                    <tr>
+                        <td style="width: fit-content;">
+                            {{ 'address.companyVatLabel'|trans|sw_sanitize }}
+                        </td>
+                        <td>
+                            {{ customer.vatIds|join(', ') }}
+                        </td>
+                    </tr>
+                    <tr>
+                        <td style="width: fit-content;">
+                            {{ 'address.companyCocLabel'|trans|sw_sanitize }}
+                        </td>
+                        <td>
+                            {{ customer.customFields['verstickerd_chamber_of_commerce']|join(', ') }}
+                        </td>
+                    </tr>
+                {% endif %}
+
+                <tr>
+                    <td style="width: fit-content;">
+                        {{ 'account.personalMailLabel'|trans|sw_sanitize }}
+                    </td>
+                    <td>{{ customer.email|decodeIdnEmail }}</td>
+                </tr>
+            </table>
+        </div>
+    </div>
+{% endblock %}

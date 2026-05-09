@@ -1,0 +1,27 @@
+{
+    "name": "fabiand/kvk-number-field",
+    "description": "fabian-d/kvk-number-field",
+    "type": "shopware-platform-plugin",
+    "version": "1.0.0",
+    "license": "MIT",
+    "require": {
+        "shopware/core": "~6.7.0"
+    },
+    "extra": {
+        "shopware-plugin-class": "FabianD\\KvkNumberField\\KvkNumberField",
+        "label": {
+            "de-DE": "KVK Number field",
+            "en-GB": "KVK Number field"
+        }
+    },
+    "autoload": {
+        "psr-4": {
+            "FabianD\\KvkNumberField\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "FabianD\\KvkNumberField\\Tests\\": "tests/"
+        }
+    }
+}

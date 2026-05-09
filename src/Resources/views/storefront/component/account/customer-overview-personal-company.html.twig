@@ -1,0 +1,19 @@
+{% sw_extends '@Storefront/storefront/component/account/customer-overview-personal-company.html.twig' %}
+
+{% block component_customer_overview_personal %}
+    {% set address = customer.defaultBillingAddress %}
+
+    <div>
+        {% block component_customer_overview_personal_company %}
+            {% if customer.company %}
+                <div>{{ customer.company }}{% if address.department %} - {{ address.department }}{% endif %}</div>
+            {% endif %}
+        {% endblock %}
+
+        {% block component_customer_overview_personal_vat_id %}
+            {% if customer.vatIds and customer.vatIds|length > 0 and customer.vatIds[0] != '' %}
+                <div>: {{ customer.vatIds|join(', ') }}</div>
+            {% endif %}
+        {% endblock %}
+    </div>
+{% endblock %}
